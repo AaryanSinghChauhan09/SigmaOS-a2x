@@ -1,0 +1,22 @@
+[component]
+name = "SigmaOS-a2x"
+kind = "library"
+version = "0.1.0"
+format = "rust"
+id = "a2x"
+license = "GPL-3.0-or-later"
+description = "a2x-compatible asciidoc toolchain driver: backend registry (docbook45/5, xhtml11, htmlhelp, manpage, text, pdf) with aliases, -a/-D attribute model, doctype validation, asciidoc/xmlto/dblatex argv + output-name resolution"
+
+[component.metadata]
+category = "documentation"
+branch = "main"
+docs = "README.md"
+
+[contract]
+provides = ["a2x", "sigmaos-a2x"]
+depends_on = []
+
+[maturity]
+status = "stable"
+test_evidence = "cargo test: 6 unit tests green; clippy -D warnings clean; fmt clean"
+next_milestone = "--conf-file attribute loading; pdf backend selection (dblatex/fop/prince); actual tool execution"

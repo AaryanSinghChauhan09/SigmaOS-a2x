@@ -1,0 +1,26 @@
+# AGENTS.md — SigmaOS-a2x
+
+## Build & Test
+
+```sh
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+```
+
+## Rules
+
+- No unsafe code (`#![forbid(unsafe_code)]`).
+- No hardcoded secrets — env vars or secret manager only.
+- GPL-3.0-or-later. SigmaOS identity only; no upstream project references.
+- Single `main` branch; tests follow AAA pattern.
+- Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
+- NO DEMO & NO STUB — real working code only.
+
+## Component notes
+
+- Backend table: name → extension/tool/doctype-awareness; aliases
+  db/xhtml/html/man/txt.
+- `-a` doc attributes vs `-D` backend attributes; backend wins on merge.
+- `postprocess_argv` emits xmlto (htmlhelp/man) or dblatex (pdf).

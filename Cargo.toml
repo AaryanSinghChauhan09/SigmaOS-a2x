@@ -1,0 +1,34 @@
+[package]
+name = "sigmaos-a2x"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["SigmaOS Contributors"]
+description = "a2x-compatible asciidoc backend driver: backend table/aliases, attribute merge model, asciidoc+xmlto/dblatex argv construction"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-a2x"
+license = "GPL-3.0-or-later"
+keywords = ["sigmaos", "os", "a2x", "asciidoc", "docbook"]
+categories = ["os"]
+publish = false
+
+[lib]
+name = "sigmaos_a2x"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "a2x"
+path = "src/main.rs"
+
+[dependencies]
+
+[dev-dependencies]
+pretty_assertions = "1.4"
+
+[features]
+default = []
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
