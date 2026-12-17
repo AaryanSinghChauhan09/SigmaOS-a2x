@@ -24,3 +24,7 @@ cargo fmt --check
   db/xhtml/html/man/txt.
 - `-a` doc attributes vs `-D` backend attributes; backend wins on merge.
 - `postprocess_argv` emits xmlto (htmlhelp/man) or dblatex (pdf).
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-a2x-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
