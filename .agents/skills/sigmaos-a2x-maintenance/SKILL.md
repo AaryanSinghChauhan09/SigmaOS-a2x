@@ -1,6 +1,6 @@
 ---
 name: sigmaos-a2x-maintenance
-description: Maintain SigmaOS-a2x (documentation): a2x-compatible asciidoc toolchain driver: backend registry (docbook45/5, xhtml11, htmlhelp, manpage, text, pdf) with aliases, -a/-D attribute model, doctype validation, asciidoc/xmlto/dblatex argv + output-name resolution
+description: "Maintain SigmaOS-a2x (documentation): a2x-compatible asciidoc toolchain driver: backend registry (docbook45/5, xhtml11, htmlhelp, manpage, text, pdf) with aliases, -a/-D attribute model, doctype validation, asciidoc/xmlto/dblatex argv + output-name resolution"
 ---
 
 # SigmaOS-a2x Maintenance & Parity Skill
