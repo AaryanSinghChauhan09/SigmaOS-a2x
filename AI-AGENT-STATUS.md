@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-a2x
 - **Description:** a2x-compatible asciidoc toolchain driver: backend registry (docbook45/5, xhtml11, htmlhelp, manpage, text, pdf) with aliases, -a/-D attribute model, doctype validation, asciidoc/xmlto/dblatex argv + output-name resolution
-- **Implementation:** Rust crate — 2 source file(s), ~518 LOC
+- **Implementation:** Rust — 2 source file(s), ~518 LOC + 1 shell script(s), ~6 LOC
 - **Language:** rust · **Maturity:** stable
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** chore: track generated skills/ directory per fleet convention (2026-12-20)
