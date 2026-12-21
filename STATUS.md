@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  a2x  sigmaos-a2x
+- Provides:  `a2x`, `sigmaos-a2x`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
