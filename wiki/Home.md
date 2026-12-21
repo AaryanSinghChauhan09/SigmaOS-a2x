@@ -4,7 +4,7 @@ a2x-compatible asciidoc toolchain driver: backend registry (docbook45/5, xhtml11
 
 ## Overview
 
-`SigmaOS-a2x` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-a2x` — a2x-compatible asciidoc toolchain driver: backend registry (docbook45/5, xhtml11, htmlhelp, manpage, text, pdf) with aliases, -a/-D attribute model, doctype validation, asciidoc/xmlto/dblatex argv + output-name resolution. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
