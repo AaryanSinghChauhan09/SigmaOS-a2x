@@ -6,7 +6,7 @@ a2x-compatible asciidoc toolchain driver: backend registry (docbook45/5, xhtml11
 
 SigmaOS-a2x is a SigmaOS component. **Kind:** library · **Category:** documentation
 
-**Provides:** `a2x` `sigmaos-a2x`
+**Provides:** `a2x`, `sigmaos-a2x`
 
 **Depends on:** (none)
 
