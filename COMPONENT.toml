@@ -4,6 +4,7 @@ kind = "library"
 version = "0.1.0"
 format = "rust"
 id = "a2x"
+language = "rust"
 license = "GPL-3.0-or-later"
 description = "a2x-compatible asciidoc toolchain driver: backend registry (docbook45/5, xhtml11, htmlhelp, manpage, text, pdf) with aliases, -a/-D attribute model, doctype validation, asciidoc/xmlto/dblatex argv + output-name resolution"
 
