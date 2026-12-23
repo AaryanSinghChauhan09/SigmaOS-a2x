@@ -25,6 +25,12 @@ a2x -b manpage -d book -a sectnums= guide.adoc
 `backends`, `find_backend`, `Attributes::parse_arg`/`merged`,
 `A2x::{resolve, asciidoc_argv, postprocess_argv, output_name}`.
 
+## What's next
+
+- Declared next milestone: --conf-file attribute loading; pdf backend selection (dblatex/fop/prince); actual tool execution
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 - SigmaOS-asciidoc — (if present) asciidoc processor
