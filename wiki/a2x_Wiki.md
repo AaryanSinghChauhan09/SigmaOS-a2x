@@ -38,6 +38,22 @@ See `AGENTS.md` and `COMPONENT.toml` for the full contract and agent rules.
 
 **Next milestone:** --conf-file attribute loading; pdf backend selection (dblatex/fop/prince); actual tool execution
 
+## Debian-Track Readiness (Debian/Mint-style stability)
+
+`sigmaos-a2x` provides asciidoc toolchain driving used by Debian-track documentation flows:
+
+- [ ] Signed `.deb` publish into `trixie-sigmaos` via `SigmaOS-pkgs-deb/scripts/publish-deb.sh` (maintainer GPG key `SIGMAOS_DEB_SIGN_KEY` from CI secrets).
+- [ ] Repo served over HTTPS at `SIGMAOS_DEB_REPO_URL`; referenced when building the Debian live image.
+- [ ] Installed-system verification on clean trixie: `apt install sigmaos-a2x`; `piuparts` install/upgrade and `autopkgtest` smoke green in CI.
+- [ ] a2x output is interoperable with Debian `asciidoc`/`dblatex`/`xmlto` toolchain on trixie.
+
+## Maintenance & R&D (Debian-like stability)
+
+- Track Debian `asciidoc`/`dblatex`/`xmlto` stable releases and backport safe toolchain-driving semantics compatible with SigmaOS identity.
+- Maintain a compatibility matrix: every a2x backend/attribute vs. Debian reference behavior, with exit-code fidelity notes.
+- Regression watch: run a2x tests on every Debian point release in CI; record results in `wiki/Regression-matrix.md`.
+- Research: reproducible documentation output for deterministic manpage/PDF fixtures.
+
 ## See Also
 
 - [Home](Home.md)
