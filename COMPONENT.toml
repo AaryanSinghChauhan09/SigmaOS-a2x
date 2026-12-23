@@ -17,6 +17,6 @@ provides = ["a2x", "sigmaos-a2x"]
 depends_on = []
 
 [maturity]
-status = "stable"
+status = "Stable"
 test_evidence = "cargo test: 6 unit tests green; clippy -D warnings clean; fmt clean"
 next_milestone = "--conf-file attribute loading; pdf backend selection (dblatex/fop/prince); actual tool execution"

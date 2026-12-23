@@ -9,10 +9,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Component:** SigmaOS-a2x
 - **Description:** a2x-compatible asciidoc toolchain driver: backend registry (docbook45/5, xhtml11, htmlhelp, manpage, text, pdf) with aliases, -a/-D attribute model, doctype validation, asciidoc/xmlto/dblatex argv + output-name resolution
 - **Implementation:** Rust — 2 source file(s), ~518 LOC + 1 shell script(s), ~6 LOC
-- **Language:** rust · **Maturity:** stable
+- **Language:** rust · **Maturity:** Stable
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** chore: sync Cargo.toml description from component manifest (2026-12-22)
-- **Working tree:** 3 uncommitted change(s)
+- **Last commit:** docs: add Debian-track readiness and maintenance notes to wiki (2026-12-23)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -25,7 +25,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## What's next
 
-- **Declared maturity:** `stable`
+- **Declared maturity:** `Stable`
 - **Next milestone:** --conf-file attribute loading; pdf backend selection (dblatex/fop/prince); actual tool execution
 - **Test evidence:** cargo test: 6 unit tests green; clippy -D warnings clean; fmt clean
 - Declared next milestone: --conf-file attribute loading; pdf backend selection (dblatex/fop/prince); actual tool execution
