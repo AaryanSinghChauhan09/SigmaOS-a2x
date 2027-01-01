@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #![forbid(unsafe_code)]
+#![deny(clippy::all)]
 //! a2x — asciidoc backend driver: resolve backend, print command plan.
 
 use std::env;
@@ -18,7 +19,14 @@ const USAGE: &str = "usage: a2x [options] <file.adoc>...\n\
 \x20  -a ATTR=VAL|-a ATTR!  document attribute\n\
 \x20  -D ATTR=VAL           backend attribute\n\
 \x20  -D, --destination-dir=DIR\n\
-\x20  -h, --help            this help\n";
+\x20      --json            emit machine-readable plan JSON\n\
+\x20      --dry-run         print plan without executing (default)\n\
+\x20  -h, --help            this help\n\
+\x20  -V, --version         print version\n";
+
+fn json_escape(s: &str) -> String {
+    format!("\"{}\"", s.replace('\\', "\\\\").replace('"', "\\\""))
+}
 
 fn main() -> ExitCode {
     let mut a = A2x {
@@ -30,6 +38,8 @@ fn main() -> ExitCode {
         conf_files: vec![],
         destination_dir: None,
     };
+    let mut json = false;
+    let mut dry_run = true;
     let mut i = 1;
     let argv: Vec<String> = env::args().collect();
     while i < argv.len() {
@@ -43,9 +53,15 @@ fn main() -> ExitCode {
         };
         match arg.as_str() {
             "-h" | "--help" => {
-                eprint!("{USAGE}");
+                print!("{USAGE}");
                 return ExitCode::SUCCESS;
             }
+            "-V" | "--version" => {
+                println!("a2x {}", env!("CARGO_PKG_VERSION"));
+                return ExitCode::SUCCESS;
+            }
+            "--json" => json = true,
+            "--dry-run" => dry_run = true,
             "-b" | "--backend" => {
                 a.backend = take_value(&mut i);
             }
@@ -104,12 +120,27 @@ fn main() -> ExitCode {
         return ExitCode::from(2);
     }
 
+    let mut plans = Vec::new();
     for input in &a.inputs {
         match a.asciidoc_argv(input) {
             Ok(argv) => {
-                println!("{}", argv.join(" "));
-                if let Ok(out) = a.output_name(input) {
-                    println!("# output: {out}");
+                let out = a.output_name(input).ok();
+                if json {
+                    let argv_json: Vec<String> = argv.iter().map(|s| json_escape(s)).collect();
+                    let out_json = out
+                        .as_deref()
+                        .map(json_escape)
+                        .unwrap_or_else(|| "null".to_string());
+                    plans.push(format!(
+                        "{{\"input\":{},\"argv\":[{}],\"output\":{out_json}}}",
+                        json_escape(input),
+                        argv_json.join(",")
+                    ));
+                } else {
+                    println!("{}", argv.join(" "));
+                    if let Some(out) = out {
+                        println!("# output: {out}");
+                    }
                 }
             }
             Err(e) => {
@@ -118,7 +149,19 @@ fn main() -> ExitCode {
             }
         }
     }
-    if let Some(post) = a.postprocess_argv() {
+    if json {
+        let post_json = a
+            .postprocess_argv()
+            .map(|p| {
+                let items: Vec<String> = p.iter().map(|s| json_escape(s)).collect();
+                format!("[{}]", items.join(","))
+            })
+            .unwrap_or_else(|| "null".to_string());
+        println!(
+            "{{\"dry_run\":{dry_run},\"plans\":[{}],\"postprocess\":{post_json}}}",
+            plans.join(",")
+        );
+    } else if let Some(post) = a.postprocess_argv() {
         println!("# then: {}", post.join(" "));
     }
     ExitCode::SUCCESS
