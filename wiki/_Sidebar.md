@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [a2x_Wiki](a2x_Wiki.md) — SigmaOS-a2x Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-a2x — Development Plan
 
 ## Fleet
 
