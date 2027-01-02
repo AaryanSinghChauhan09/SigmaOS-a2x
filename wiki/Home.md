@@ -2,33 +2,56 @@
 
 a2x-compatible asciidoc toolchain driver: backend registry (docbook45/5, xhtml11, htmlhelp, manpage, text, pdf) with aliases, -a/-D attribute model, doctype validation, asciidoc/xmlto/dblatex argv + output-name resolution
 
-## Overview
-
-`SigmaOS-a2x` — a2x-compatible asciidoc toolchain driver: backend registry (docbook45/5, xhtml11, htmlhelp, manpage, text, pdf) with aliases, -a/-D attribute model, doctype validation, asciidoc/xmlto/dblatex argv + output-name resolution. It follows the fleet-wide
-engineering principles: single responsibility, fail-fast errors, secure
-defaults, AAA-tested code, and SigmaOS identity only.
+**Status:** Stable · rust · GPL-3.0-or-later
 
 ## Component Contract
 
-See `COMPONENT.toml` for the machine-readable contract (`provides`,
-`depends_on`, maturity). See `AGENTS.md` for agent/contributor rules.
+- **Provides:** `a2x`, `sigmaos-a2x`
+- **Depends on:** none declared
+- **Test evidence:** `cargo test: 6 unit tests green; clippy -D warnings clean; fmt clean`
+- **Next milestone:** --conf-file attribute loading; pdf backend selection (dblatex/fop/prince); actual tool execution
 
-## Debian-Track Readiness (Debian/Mint-style stability)
+## Overview
 
-`sigmaos-a2x` provides asciidoc toolchain driving used by Debian-track documentation flows:
+Category: documentation
+Kind: library
+Language: Rust
 
-- [ ] Signed `.deb` publish into `trixie-sigmaos` via `SigmaOS-pkgs-deb/scripts/publish-deb.sh` (maintainer GPG key `SIGMAOS_DEB_SIGN_KEY` from CI secrets).
-- [ ] Repo served over HTTPS at `SIGMAOS_DEB_REPO_URL`; referenced when building the Debian live image.
-- [ ] Installed-system verification on clean trixie: `apt install sigmaos-a2x`; `piuparts` install/upgrade and `autopkgtest` smoke green in CI.
-- [ ] a2x output is interoperable with Debian `asciidoc`/`dblatex`/`xmlto` toolchain on trixie.
+`a2x`-compatible asciidoc toolchain driver model. Backend registry
+(`docbook45`, `docbook5`, `xhtml11`, `htmlhelp`, `manpage`, `text`,
+`pdf`) with aliases (`db`/`xhtml`/`html`/`man`/`txt`), `-a`/`-D`
+attribute model (`name=value`, `name!` unset), doctype validation for
+docbook backends, and command construction:
 
-## Maintenance & R&D (Debian-like stability)
+- `asciidoc -b <backend> [-d doctype] [-a k=v|-a k!] [-D k=v] input`
+- post-process via `xmlto` (htmlhelp/manpage) or `dblatex` (pdf)
+- output-name resolution per backend extension
 
-- Track Debian `asciidoc`/`dblatex`/`xmlto` stable releases and backport safe toolchain-driving semantics compatible with SigmaOS identity.
-- Maintain a compatibility matrix: every a2x backend/attribute vs. Debian reference behavior, with exit-code fidelity notes.
-- Regression watch: run a2x tests on every Debian point release in CI; record results in `wiki/Regression-matrix.md`.
-- Research: reproducible documentation output for deterministic manpage/PDF fixtures.
+## Usage
+
+```sh
+a2x -b manpage -d book -a sectnums= guide.adoc
+```
+
+## Library
+
+`backends`, `find_backend`, `Attributes::parse_arg`/`merged`,
+`A2x::{resolve, asciidoc_argv, postprocess_argv, output_name}`.
+
+## What's next
+
+- Declared next milestone: --conf-file attribute loading; pdf backend selection (dblatex/fop/prince); actual tool execution
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## See Also
 
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector and registry
+- SigmaOS-asciidoc — (if present) asciidoc processor
+- SigmaOS-dget — Debian source fetcher
+
+## Links
+
+- [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-a2x)
+- [README](../README.md) · [AGENTS](../AGENTS.md) · [COMPONENT.toml](../COMPONENT.toml)
+- [SigmaOS Fleet Registry](https://github.com/AaryanSinghChauhan09/SigmaOS)
+- [SigmaOS Documentation](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)

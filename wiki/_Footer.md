@@ -1,0 +1,1 @@
+**SigmaOS-a2x** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-a2x) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-a2x/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
